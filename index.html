@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太空射擊：金幣商店版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="menuOverlay" class="overlay">
+        <div class="menu-content">
+            <h1 class="main-title">SPACE SHOOTER</h1>
+            <p class="subtitle">選擇您的戰鬥模式</p>
+            <div class="mode-container">
+                <div class="mode-card level-mode" onclick="startGame('level')">
+                    <div class="mode-icon">🚀</div>
+                    <h2>闖關模式</h2>
+                    <p class="mode-desc">累積金幣、升級戰機，挑戰更高難度的關卡。</p>
+                    <div class="mode-tag">冒險者</div>
+                </div>
+                <div class="mode-card boss-mode" onclick="startGame('boss')">
+                    <div class="mode-icon">👿</div>
+                    <h2>大魔王模式</h2>
+                    <p class="mode-desc">極限生存！漏掉任何一隻惡魔即告結束，挑戰時間極限。</p>
+                    <div class="mode-tag">挑戰者</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h1>太空射擊遊戲</h1>
+    <button id="modeSwitchBtn" onclick="toggleGameMode()">切換到大魔王模式</button>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    
+    <div class="game-info">
+        <span id="sessionCoinDisplay">本次賺取: 0</span> | 
+        <span id="coinDisplay">💰 總金幣: 0</span> | 
+        <span id="levelDisplay">Level: 1</span> |
+        <span id="weaponDisplay">🔫 武器: 初始</span> |
+        <button id="repairBtn" onclick="repairPlayer()">➕ 修復 +10 (500)</button>
+    </div>
+
+    <div class="shop-container">
+        <h3>裝備升級商店 (等級上限: 5)</h3>
+        <div class="upgrade-list">
+            <div class="upgrade-item" id="upgrade-speed" onclick="buyUpgrade('speed')">
+                <div class="upgrade-help" onclick="event.stopPropagation(); showHelp('speed')">?</div>
+                <div class="upgrade-icon">🚀</div>
+                <div class="upgrade-name">引擎升級</div>
+                <div class="upgrade-info">等級: 0</div>
+                <div class="upgrade-price">500</div>
+            </div>
+            <div class="upgrade-item" id="upgrade-shield" onclick="buyUpgrade('shield')">
+                <div class="upgrade-help" onclick="event.stopPropagation(); showHelp('shield')">?</div>
+                <div class="upgrade-icon">🛡️</div>
+                <div class="upgrade-name">護盾強化</div>
+                <div class="upgrade-info">等級: 0</div>
+                <div class="upgrade-price">500</div>
+            </div>
+            <div class="upgrade-item" id="upgrade-weapon" onclick="buyUpgrade('weapon')">
+                <div class="upgrade-help" onclick="event.stopPropagation(); showHelp('weapon')">?</div>
+                <div class="upgrade-icon">⚔️</div>
+                <div class="upgrade-name">武器冷卻</div>
+                <div class="upgrade-info">等級: 0</div>
+                <div class="upgrade-price">500</div>
+            </div>
+            <div class="upgrade-item" id="upgrade-coin" onclick="buyUpgrade('coin')">
+                <div class="upgrade-help" onclick="event.stopPropagation(); showHelp('coin')">?</div>
+                <div class="upgrade-icon">💰</div>
+                <div class="upgrade-name">資源回收</div>
+                <div class="upgrade-info">等級: 0</div>
+                <div class="upgrade-price">500</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="instructionDisplay" class="instructions">
+        [左右方向鍵] 移動 | 拾取 🔵 升級武器
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

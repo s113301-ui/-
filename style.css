@@ -1,0 +1,316 @@
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding-top: 20px;
+    overflow-x: hidden;
+    transition: background 1.5s ease;
+}
+
+h1 {
+    margin: 0 0 10px 0;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    letter-spacing: 5px;
+    font-size: 24px;
+}
+
+canvas {
+    background-color: transparent;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    max-width: 90vw;
+}
+
+.game-info {
+    margin: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.shop-container {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    width: 800px;
+    max-width: 90vw;
+}
+
+.shop-container h3 {
+    margin: 0 0 10px 0;
+    text-align: center;
+    font-size: 16px;
+}
+
+.upgrade-list {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+/* 自定義捲軸樣式 */
+.upgrade-list::-webkit-scrollbar {
+    height: 6px;
+}
+.upgrade-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.upgrade-item {
+    position: relative;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+    text-align: center;
+    width: 100px;
+}
+
+.upgrade-help {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+    color: #fff;
+    cursor: help;
+    transition: background 0.2s;
+    z-index: 10;
+}
+
+.upgrade-help:hover {
+    background: #ffd700;
+    color: #000;
+}
+
+.upgrade-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.upgrade-item.maxed {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+    cursor: default;
+}
+
+.upgrade-icon {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.upgrade-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.upgrade-info {
+    font-size: 12px;
+    color: #00ffcc;
+    margin-bottom: 3px;
+}
+
+.upgrade-price {
+    font-size: 12px;
+    color: #ffd700;
+}
+
+.upgrade-item.maxed .upgrade-price {
+    color: #aaa;
+}
+
+.skin-price {
+    font-size: 11px;
+    color: #ccc;
+    margin-top: 5px;
+}
+
+.skin-item.bought .skin-price {
+    color: #00ffcc;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.menu-content {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 50px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 1);
+    max-width: 900px;
+    width: 90%;
+}
+
+.main-title {
+    font-size: 48px;
+    margin: 0;
+    background: linear-gradient(to bottom, #fff, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 10px;
+    font-weight: 900;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.mode-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mode-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    width: 280px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.mode-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.mode-card.level-mode:hover {
+    border-color: #00d4ff;
+    box-shadow: 0 15px 30px rgba(0, 212, 255, 0.3);
+}
+
+.mode-card.boss-mode:hover {
+    border-color: #ff4d4d;
+    box-shadow: 0 15px 30px rgba(255, 77, 77, 0.3);
+}
+
+.mode-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.mode-card h2 {
+    margin: 10px 0;
+    font-size: 24px;
+}
+
+.mode-desc {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.mode-tag {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.level-mode .mode-tag { background: rgba(0, 212, 255, 0.2); color: #00d4ff; }
+.boss-mode .mode-tag { background: rgba(255, 77, 77, 0.2); color: #ff4d4d; }
+
+/* 裝飾背景效果 */
+.mode-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.mode-card:hover::before {
+    opacity: 1;
+}
+
+#repairBtn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: 10px;
+}
+
+#repairBtn:hover {
+    background: #ff0000;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+}
+
+#repairBtn:active {
+    transform: scale(0.95);
+}
+
+#modeSwitchBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ff0000;
+    color: white;
+    border: 2px solid #fff;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+#modeSwitchBtn:hover {
+    background: #ff4d4d;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+}
